@@ -106,9 +106,10 @@ namespace Locc.Tests
             File.WriteAllText(ProviderFile, File.ReadAllText(ProviderFile).Replace("localhost", "loopback"));
             var run = RunTool(0, "ai", "translate", "--locale", "en", "--provider", "chatgpt");
             var context = await relay.Next(run);
+            var host = context.Request.Headers["Host"];
             ApiProbe.Reply(context, ApiReply("chatgpt", ValidTranslation));
             await run;
-            Assert.That(context.Request.Headers["Host"], Is.EqualTo(new Uri(relay.Origin).Authority));
+            Assert.That(host, Is.EqualTo(new Uri(relay.Origin).Authority));
         }
 
         [TestCase("translate", "reviewer")]
@@ -150,14 +151,17 @@ namespace Locc.Tests
             var run = RunTool(0, "ai", "translate", "--provider", id, "--locale", "en", "--output-budget", "31");
             var context = await server.Next(run);
             var body = await ApiProbe.Read(context);
+            var headers = context.Request.Headers;
+            var method = context.Request.HttpMethod;
+            var url = context.Request.RawUrl;
+            var length = context.Request.ContentLength64;
             ApiProbe.Reply(context, ApiReply(id, ValidTranslation));
             var result = await run;
-            var headers = context.Request.Headers;
             var key = "PRIVATE-TEST-" + id;
-            Assert.That(context.Request.HttpMethod, Is.EqualTo("POST"));
-            Assert.That(context.Request.RawUrl, Is.EqualTo(path));
+            Assert.That(method, Is.EqualTo("POST"));
+            Assert.That(url, Is.EqualTo(path));
             Assert.That(headers["Transfer-Encoding"], Is.Null);
-            Assert.That(context.Request.ContentLength64, Is.GreaterThan(0));
+            Assert.That(length, Is.GreaterThan(0));
             Assert.That(headers["Authorization"], Is.EqualTo(id is "chatgpt" or "openrouter" or "custom-api" ? "Bearer " + key : null));
             Assert.That(headers["x-api-key"], Is.EqualTo(id == "anthropic" ? key : null));
             Assert.That(headers["x-goog-api-key"], Is.EqualTo(id == "google-ai" ? key : null));
@@ -408,10 +412,12 @@ namespace Locc.Tests
             var context = await api.Next(run);
             var reply = ApiReply("custom-api", "\u0060\u0060\u0060json\n" + ValidTranslation + "\n\u0060\u0060\u0060");
             reply.AsObject().Remove("usage");
+            var url = context.Request.RawUrl;
+            var authorization = context.Request.Headers["Authorization"];
             ApiProbe.Reply(context, reply);
             var result = await run;
-            Assert.That(context.Request.RawUrl, Is.EqualTo("/v1/chat/completions"));
-            Assert.That(context.Request.Headers["Authorization"], Is.Null);
+            Assert.That(url, Is.EqualTo("/v1/chat/completions"));
+            Assert.That(authorization, Is.Null);
             Assert.That(result["run"]!["outputTokens"]!.GetValue<int>(), Is.Zero);
             Assert.That(Current(ReadFile(MenuFile))["text"]!.ToString(), Is.EqualTo("Start"));
         }

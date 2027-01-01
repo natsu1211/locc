@@ -357,7 +357,11 @@ namespace Locc.Tests
                     new XElement(s_sheet + "r", new XElement(s_sheet + "t", " = ")),
                     new XElement(s_sheet + "r", new XElement(s_sheet + "t", "遊ぶ_x000D_\n_x005F_x000D_")),
                     new XElement(s_sheet + "rPh", new XElement(s_sheet + "t", "あそぶ"))));
-                shared.Save(strings);
+                using var writer = System.Xml.XmlWriter.Create(strings, new System.Xml.XmlWriterSettings
+                {
+                    NewLineHandling = System.Xml.NewLineHandling.None
+                });
+                shared.Save(writer);
             }
             return stream.ToArray();
         }

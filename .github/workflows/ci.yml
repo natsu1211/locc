@@ -50,10 +50,13 @@ jobs:
       - name: Debug tests
         run: dotnet test locc.slnx --no-restore
 
+      # Report every problem of a platform in one run.
       - name: Release tests
+        if: ${{ !cancelled() }}
         run: dotnet test locc.slnx -c Release --no-restore
 
       - name: Install into a temporary game
+        if: ${{ !cancelled() }}
         run: |
           feed="$RUNNER_TEMP/packages"
           for project in Locc.Runtime Locc.Cli; do

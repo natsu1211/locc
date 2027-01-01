@@ -145,7 +145,7 @@ def exercise(feed, version, root):
 </Project>
 """, encoding="utf-8")
     dotnet("restore", app, "--configfile", config_path)
-    dotnet("build", app, "--no-restore", "-c", "Release", "-p:UseSharedCompilation=false")
+    dotnet("build", app, "--no-restore", "-c", "Release", "-nodeReuse:false", "-p:UseSharedCompilation=false")
     output = subprocess.check_output(["dotnet", consumer / "bin/Release/net10.0/Consumer.dll", root / "generated"],
                                      cwd=root, timeout=30)
     assert b"LOCC NATIVE PASS" in output

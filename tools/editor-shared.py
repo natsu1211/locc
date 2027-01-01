@@ -22,7 +22,7 @@ def main():
     if text != updated:
         if args.check:
             raise SystemExit("Stale adapter version. Run python3 tools/editor-shared.py.")
-        toolchain.write_text(updated, encoding="utf-8-sig")
+        toolchain.write_text(updated, encoding="utf-8-sig", newline="\n")
     for name in SHARED:
         source = SOURCE / f"{name}.cs"
         target = TARGET / source.name

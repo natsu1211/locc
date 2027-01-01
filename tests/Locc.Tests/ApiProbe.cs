@@ -44,6 +44,7 @@ namespace Locc.Tests
             return JsonNode.Parse(await reader.ReadToEndAsync())!;
         }
 
+        // On Windows, closing the response also disposes the request. Read its fields first.
         internal static void Reply(HttpListenerContext context, JsonNode body, int status = 200)
         {
             context.Response.ContentType = "application/json";

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "namespace": "inventory",
+  "messages": {
+    "open": {
+      "id": "2db828e4-4f83-4222-b69f-bd36b57831ef",
+      "text": "持ち物を開く",
+      "desc": "Button in the pause menu"
+    },
+    "remaining": {
+      "id": "91340747-d3af-46d2-aa57-7458c9121cd3",
+      "text": "残り{$count}個",
+      "args": {
+        "count": {
+          "type": "int"
+        }
+      }
+    }
+  }
+}

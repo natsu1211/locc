@@ -1,0 +1,65 @@
+{
+  "rev": {
+    "fields": [
+      "locc.rev.v1",
+      "開始",
+      "ja",
+      "0"
+    ],
+    "digest": "ac349efb539530d1"
+  },
+  "ctx": {
+    "fields": [
+      "locc.ctx.v1",
+      "",
+      "",
+      "",
+      "0",
+      "0"
+    ],
+    "digest": "67398958f2b5bbf8"
+  },
+  "checked": {
+    "fields": [
+      "locc.seal.v1",
+      "0b149d61-9bd6-47ac-aef1-d00200678041",
+      "en",
+      "ac349efb539530d1",
+      "開始",
+      "Play",
+      "checked",
+      "ai:translator@p3",
+      "human:reviewer",
+      "67398958f2b5bbf8"
+    ],
+    "digest": "2bca7a7b12ec9613"
+  },
+  "draft": {
+    "fields": [
+      "locc.seal.v1",
+      "0b149d61-9bd6-47ac-aef1-d00200678041",
+      "en",
+      "ac349efb539530d1",
+      "開始",
+      "Play",
+      "draft",
+      "ai:translator@p3",
+      ""
+    ],
+    "digest": "007a03462b463d69"
+  },
+  "approved": {
+    "fields": [
+      "locc.seal.v1",
+      "0b149d61-9bd6-47ac-aef1-d00200678041",
+      "en",
+      "ac349efb539530d1",
+      "開始",
+      "Play",
+      "approved",
+      "human:translator",
+      "human:reviewer"
+    ],
+    "digest": "e20fb14128b24f24"
+  }
+}

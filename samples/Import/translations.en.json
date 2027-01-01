@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "namespace": "inventory",
+  "locale": "en",
+  "entries": {
+    "2db828e4-4f83-4222-b69f-bd36b57831ef": {
+      "key": "inventory.open",
+      "current": {
+        "text": "Open inventory"
+      },
+      "comment": "Use the same wording as the shortcut hint."
+    },
+    "91340747-d3af-46d2-aa57-7458c9121cd3": {
+      "key": "inventory.remaining",
+      "current": {
+        "text": "{$count} left"
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+public sealed class GodotCatalogSource : ICatalogSource
+    public GodotCatalogSource(string directory = "res://catalogs")
+    public Task<ReadOnlyMemory<byte>> LoadAsync(string locale, CancellationToken cancellationToken)
+public partial class LocHost : Node
+    public Localizer Localizer { get; }
+    public event Action? Refreshed
+    public override void _EnterTree()
+    public override void _ExitTree()
+public partial class LocalizedLabel : Node
+    public string MessageUuid { get; set; }
+    public string KeyHint { get; set; }
+    public Godot.Collections.Dictionary<string, Font> Fonts { get; set; }
+    public Font? DefaultFont { get; set; }
+    public override void _Notification(int what)
+    public void Bind(LocText text)

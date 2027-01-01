@@ -1,0 +1,23 @@
+    public sealed class LocFontSet : ScriptableObject
+        public sealed class Entry
+            public string Locale
+            public Font? Plain
+            public TMP_FontAsset? Rich
+            public string[] Fallbacks
+        public Entry[] Entries
+        public (Font? Plain, TMP_FontAsset? Rich) Resolve(string locale)
+    public static class LocManager
+        public static Localizer Current { get; private set; }
+        public static Task SetLocaleAsync(string locale, CancellationToken cancellationToken = default)
+    public sealed class LocalizedText : MonoBehaviour
+        [SerializeField] private string _messageUuid
+        [SerializeField] private string _keyHint
+        [SerializeField] private LocFontSet? _fonts
+        public string MessageUuid
+        public string KeyHint
+        public LocFontSet? Fonts
+        public LocText SerializedText(LocArgs arguments = default)
+        public void Bind(Localizer localizer, LocArgs arguments = default)
+        public void Bind(Localizer localizer, LocText text)
+    public sealed class UnityCatalogSource : ICatalogSource
+        public Task<ReadOnlyMemory<byte>> LoadAsync(string locale, CancellationToken cancellationToken)

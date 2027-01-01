@@ -1,0 +1,11 @@
+{
+  "name": "com.locc.unity",
+  "displayName": "locc",
+  "version": "1.0.0",
+  "unity": "6000.3",
+  "description": "Local catalog loading and event-driven UGUI / TextMeshPro bindings.",
+  "license": "MIT",
+  "dependencies": {
+    "com.unity.ugui": "2.0.0"
+  }
+}

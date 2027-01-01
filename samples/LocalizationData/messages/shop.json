@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "namespace": "shop",
+  "messages": {
+    "buy_confirm": {
+      "id": "7e2f0af7-299a-45e8-9f31-78ed22b4086b",
+      "text": "{#game:icon name=confirm/} {$count :integer}個購入する",
+      "args": {
+        "count": {
+          "type": "int",
+          "usage": "required"
+        }
+      }
+    },
+    "purchase_success": {
+      "id": "305c9a1f-e1a3-4cf0-82b9-160bfb56a299",
+      "text": "{#game:color value=rare}{$itemName}{/game:color}を入手しました！",
+      "args": {
+        "itemName": {
+          "type": "string",
+          "usage": "required"
+        }
+      }
+    }
+  }
+}

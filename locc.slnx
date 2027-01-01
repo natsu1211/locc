@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Locc.Cli/Locc.Cli.csproj" />
+    <Project Path="src/Locc.Runtime/Locc.Runtime.csproj" />
+    <Project Path="src/Locc.Studio/Locc.Studio.csproj" />
+    <Project Path="src/Locc.Tooling/Locc.Tooling.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Locc.Benchmarks/Locc.Benchmarks.csproj" />
+    <Project Path="tests/Locc.Tests/Locc.Tests.csproj" />
+  </Folder>
+</Solution>

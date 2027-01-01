@@ -1,0 +1,6 @@
+# Checks compare files byte by byte, also on Windows.
+* text=auto eol=lf
+
+# Keep the licensed, hash-pinned Unicode fixtures byte-identical on every checkout.
+spec/vectors/icu-79.1/** -text -whitespace
+spec/vectors/supplement/** -text -whitespace

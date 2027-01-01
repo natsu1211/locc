@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "locale": "en",
+  "namespace": "menu",
+  "entries": {
+    "0b149d61-9bd6-47ac-aef1-d00200678041": {
+      "key": "menu.play",
+      "current": {
+        "source": "開始",
+        "rev": "ac349efb539530d1",
+        "text": "Play",
+        "state": "draft",
+        "origin": "human:sample",
+        "ctx": "67398958f2b5bbf8"
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+    "name": "Locc.Uni.Editor",
+    "rootNamespace": "Locc.Uni",
+    "references": [
+        "Locc.Uni"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ]
+}

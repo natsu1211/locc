@@ -1,0 +1,8 @@
+{
+    "name": "Locc.Uni",
+    "rootNamespace": "Locc.Uni",
+    "references": [
+        "UnityEngine.UI",
+        "Unity.TextMeshPro"
+    ]
+}

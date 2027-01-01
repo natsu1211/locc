@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "locale": "en",
+  "namespace": "shop",
+  "entries": {
+    "7e2f0af7-299a-45e8-9f31-78ed22b4086b": {
+      "key": "shop.buy_confirm",
+      "current": {
+        "source": "{#game:icon name=confirm/} {$count :integer}個購入する",
+        "rev": "219d181d4e8b49ec",
+        "text": ".input {$count :integer}\n.match $count\n0 {{{#game:icon name=confirm/} Buy {$count} items}}\none {{{#game:icon name=confirm/} Buy {$count} item}}\n* {{{#game:icon name=confirm/} Buy {$count} items}}",
+        "state": "draft",
+        "origin": "human:sample",
+        "ctx": "af1547e491675025"
+      }
+    },
+    "305c9a1f-e1a3-4cf0-82b9-160bfb56a299": {
+      "key": "shop.purchase_success",
+      "current": {
+        "source": "{#game:color value=rare}{$itemName}{/game:color}を入手しました！",
+        "rev": "79dd3653b2cd6663",
+        "text": "You obtained {#game:color value=rare}{$itemName}{/game:color}!",
+        "state": "draft",
+        "origin": "human:sample",
+        "ctx": "662e16d350515684"
+      }
+    }
+  }
+}

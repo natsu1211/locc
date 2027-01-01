@@ -1,0 +1,46 @@
+[
+  {
+    "name": "no numeric coercion of a literal key",
+    "source": ".input {$n :integer select=exact} .match $n 1.0 {{wrong}} 1e+0 {{also wrong}} 2 {{two}} one {{category}} * {{default}}",
+    "locale": "en",
+    "args": { "n": { "type": "int", "value": "1" } },
+    "expected": "default"
+  },
+  {
+    "name": "an exact key on the second axis loses to a literal on the first",
+    "source": ".input {$side :string} .input {$n :integer} .match $side $n * 2 {{right}} * * {{neither}} blue * {{left}}",
+    "locale": "en",
+    "args": { "side": { "type": "string", "value": "blue" }, "n": { "type": "int", "value": "2" } },
+    "expected": "left"
+  },
+  {
+    "name": "NFC comparison retains the original value",
+    "source": ".input {$v :string} .match $v |é| {{ok {$v}}} * {{no}}",
+    "locale": "ja",
+    "args": { "v": { "type": "string", "value": "e\u0301" } },
+    "expected": "ok e\u0301"
+  },
+  {
+    "name": "ordinal exceptions belong to the actual text language",
+    "source": ".input {$n :integer select=ordinal} .match $n one {{{$n}st}} * {{{$n}th}}",
+    "locale": "ja",
+    "textLocale": "en",
+    "args": { "n": { "type": "int", "value": "111" } },
+    "expected": "111th"
+  },
+  {
+    "name": "inherited display options on a literal selector",
+    "source": ".local $n = {1234 :integer signDisplay=always} .local $p = {$n} .match $p 1234 {{{$p} / {$p :integer useGrouping=never}}} * {{wrong}}",
+    "locale": "en",
+    "textLocale": "de",
+    "args": {},
+    "expected": "+1.234 / +1234"
+  },
+  {
+    "name": "minimum signed integer exact match",
+    "source": ".input {$n :integer} .match $n -9223372036854775808 {{{#game:icon name=confirm/} {$n}}} * {{wrong}}",
+    "locale": "en",
+    "args": { "n": { "type": "int", "value": "-9223372036854775808" } },
+    "expected": "[confirm] -9,223,372,036,854,775,808"
+  }
+]

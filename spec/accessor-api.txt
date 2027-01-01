@@ -1,0 +1,13 @@
+    public static class L
+        public static class Menu
+            public static global::Locc.LocText Play()
+        public static class Shop
+            public static global::Locc.LocText BuyConfirm(long count)
+            public static global::Locc.LocText PurchaseSuccess(string itemName)
+        public static class Test
+            public static global::Locc.LocText Literal()
+            public enum MultiSelectGender
+                Female
+                Male
+                Other
+            public static global::Locc.LocText MultiSelect(long count, MultiSelectGender gender)

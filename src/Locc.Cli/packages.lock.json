@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "locc.runtime": {
+        "type": "Project"
+      },
+      "locc.studio": {
+        "type": "Project",
+        "dependencies": {
+          "Locc.Tooling": "[1.0.0, )"
+        }
+      },
+      "locc.tooling": {
+        "type": "Project",
+        "dependencies": {
+          "Locc.Runtime": "[1.0.0, )"
+        }
+      }
+    }
+  }
+}

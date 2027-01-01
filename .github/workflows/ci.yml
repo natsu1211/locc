@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+  DOTNET_GENERATE_ASPNET_CERTIFICATE: 'false'
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: Restore locked dependencies and verify sources
+        run: |
+          dotnet restore locc.slnx --locked-mode
+          python tools/check-style.py
+          python tools/import-vectors.py
+          python tools/cldr-gen/generate.py --check
+
+      - name: Debug tests
+        run: dotnet test locc.slnx --no-restore
+
+      - name: Release tests
+        run: dotnet test locc.slnx -c Release --no-restore
+
+      - name: Install into a temporary game
+        run: |
+          feed="$RUNNER_TEMP/packages"
+          for project in Locc.Runtime Locc.Cli; do
+            dotnet pack "src/$project" -c Release --no-restore -o "$feed" -p:RepositoryType=git \
+              -p:RepositoryUrl="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          done
+          version=$(dotnet msbuild src/Locc.Runtime/Locc.Runtime.csproj -nologo -getProperty:Version)
+          python tools/check-nuget.py "$feed" "$version"
+          python tools/check-install.py "$feed" "$version" --engine unity
+
+  studio:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Check Studio in Chrome
+        run: |
+          dotnet build src/Locc.Cli -c Release
+          npm install --prefix "$RUNNER_TEMP/browser" --no-save --ignore-scripts playwright-core@1.65.2
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node tools/check-studio.cjs

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "namespace": "menu",
+  "messages": {
+    "play": {
+      "id": "0b149d61-9bd6-47ac-aef1-d00200678041",
+      "text": "開始"
+    }
+  }
+}

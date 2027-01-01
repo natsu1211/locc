@@ -1,0 +1,94 @@
+{
+  "profile": "game-v1",
+  "cldr": "49",
+  "uts35Revision": 79,
+  "catalogVersion": 1,
+  "locales": ["de", "en", "ja", "ko", "zh-Hans", "zh-Hant"],
+  "patterns": ["simple", "quoted"],
+  "expressions": ["variable", "literal", "annotatedOperand"],
+  "declarations": [".input", ".local"],
+  "match": {
+    "selectors": ["string", "integer"],
+    "keys": ["literal", "wildcard"],
+    "integerLiteralKey": "^-?(0|[1-9][0-9]*)([.][0-9]+)?([eE][+-]?[0-9]+)?$",
+    "integerCategories": ["zero", "one", "two", "few", "many", "other"],
+    "normalization": "NFC",
+    "fallbackRequired": true,
+    "forbiddenOptions": ["minimumIntegerDigits", "maximumSignificantDigits"],
+    "preSort": false
+  },
+  "arguments": {
+    "types": ["string", "enum", "int", "message"],
+    "usage": ["required", "optional", "selector"],
+    "allRequiredAtCall": true,
+    "integerRange": ["-9223372036854775808", "9223372036854775807"],
+    "defaults": { "string": "string", "enum": "string", "int": "integer", "message": "game:message" }
+  },
+  "literalOptionsOnly": true,
+  "functions": {
+    "string": { "options": {} },
+    "integer": {
+      "options": {
+        "select": ["plural", "ordinal", "exact"],
+        "signDisplay": ["auto", "always", "exceptZero", "negative", "never"],
+        "useGrouping": ["auto", "always", "never", "min2"],
+        "minimumIntegerDigits": { "min": 1, "max": 21 }
+      },
+      "defaults": {
+        "select": "plural",
+        "signDisplay": "auto",
+        "useGrouping": "auto",
+        "minimumIntegerDigits": 1
+      }
+    },
+    "game:message": { "options": {}, "operand": "message", "selector": false }
+  },
+  "markup": {
+    "game:em": { "kind": "span", "options": {} },
+    "game:br": { "kind": "standalone", "options": {} },
+    "game:color": { "kind": "span", "options": { "value": ["rare", "warn"] } },
+    "game:icon": { "kind": "standalone", "options": { "name": "^[A-Za-z0-9_-]{1,64}$" } }
+  },
+  "unsupported": [
+    "attributes", "functionWithoutOperand", "variableOption", "customSelector",
+    "number", "date", "time", "datetime", "unit", "currency", "percent", "offset",
+    "fraction", "exponentAsInteger", "automaticBidiIsolation"
+  ],
+  "limits": {
+    "textUtf16": 65536,
+    "declarations": 128,
+    "arguments": 64,
+    "options": 16,
+    "selectors": 8,
+    "variants": 256,
+    "partsPerPattern": 1024,
+    "tagDepth": 16,
+    "referenceDepth": 16,
+    "catalogBytes": 67108864,
+    "catalogMessages": 100000,
+    "catalogJsonDepth": 12,
+    "catalogJsonTokens": 4000000,
+    "expandedStaticTextPerPattern": 1048576,
+    "renderBudget": 1048576
+  },
+  "diagnostics": {
+    "compiler": [
+      "E-SCHEMA", "E-KEY-DUP", "E-ID-DUP", "E-SYNTAX", "E-UNSUPPORTED-FEATURE",
+      "E-ARG-UNKNOWN", "E-ARG-TYPE", "E-ARG-USAGE", "E-VAR", "E-MATCH", "E-MARKUP",
+      "E-FALLBACK", "E-REF-MISSING", "E-LIMIT", "E-INPUT", "E-INPUT-CHANGED", "E-CATALOG",
+      "E-REQUIRED-LOCALE", "E-TIER-STATE", "E-SEAL", "E-ISSUE", "E-CODEGEN", "E-TERM-STRICT", "E-REF-CYCLE",
+      "W-ARG-USAGE", "W-FALLBACK", "W-STALE", "W-CTX", "W-LENGTH", "W-SPACE",
+      "W-NUMBER", "W-PUNCT", "W-TERM", "W-UNTRANSLATED", "W-KEY-HINT"
+    ],
+    "store": [
+      "E-AUTHOR", "E-PROTECTED", "E-CONFLICT", "E-LOCK", "E-REV-MISMATCH", "E-STALE", "E-PATH"
+    ],
+    "ai": ["E-AI-CONFIG", "E-AI-BUDGET", "E-AI-PROVIDER", "E-AI-RESULT", "W-AI-UNEXPECTED", "E-EVAL"],
+    "exchange": ["E-XLSX"],
+    "cli": ["E-USAGE", "E-UNSUPPORTED-FEATURE", "E-OUTPUT"],
+    "runtime": [
+      "E-NOT-READY", "E-KEY-MISSING", "E-ARG-MISSING", "E-ARG-UNKNOWN", "E-ARG-TYPE",
+      "E-REF-CYCLE", "E-REF-DEPTH", "E-LIMIT", "E-LISTENER"
+    ]
+  }
+}

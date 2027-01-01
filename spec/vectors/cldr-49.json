@@ -1,0 +1,28 @@
+{
+  "version": "49",
+  "tag": "release-49",
+  "commit": "96e54b273d2da4ec6fbad350ba19ff23fa24a588",
+  "repository": "https://github.com/unicode-org/cldr",
+  "license": "Unicode-3.0",
+  "numberSystem": "latn",
+  "pattern": "#,##0.###",
+  "minimumGroupingDigits": 1,
+  "plusSign": "+",
+  "minusSign": "-",
+  "locales": {
+    "en": {
+      "group": ",",
+      "cardinal": { "one": "i = 1 and v = 0" },
+      "ordinal": {
+        "one": "n % 10 = 1 and n % 100 != 11",
+        "two": "n % 10 = 2 and n % 100 != 12",
+        "few": "n % 10 = 3 and n % 100 != 13"
+      }
+    },
+    "ja": { "group": ",", "cardinal": {}, "ordinal": {} },
+    "zh-Hans": { "group": ",", "cardinal": {}, "ordinal": {} },
+    "zh-Hant": { "group": ",", "cardinal": {}, "ordinal": {} },
+    "ko": { "group": ",", "cardinal": {}, "ordinal": {} },
+    "de": { "group": ".", "cardinal": { "one": "i = 1 and v = 0" }, "ordinal": {} }
+  }
+}

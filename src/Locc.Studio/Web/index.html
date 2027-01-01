@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="studioTitle">locc Studio</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <button id="toggleMenu" class="icon mobile" data-label="menu" data-icon="menu"></button>
+    <div class="logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <path fill="#184c42" d="M5 3h17a5 5 0 0 1 5 5v11a5 5 0 0 1-5 5h-9l-7 5v-5H5a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z"/>
+        <path fill="#c8f0a2" d="M7 9h6v6l-3 4H7l2-4H7zm9 0h6v6l-3 4h-3l2-4h-2z"/>
+      </svg>
+      <strong>locc</strong>
+      <span>Studio</span>
+    </div>
+    <div class="project"><i data-icon="layers"></i><b id="projectName" data-i18n="localProject"></b></div>
+    <div class="toolbar grow">
+      <button id="shortcuts" class="icon" data-icon="keyboard" title="" data-label="shortcuts"></button>
+      <label class="language"><i data-icon="globe"></i><span data-i18n="targetLanguage"></span><select id="locale" data-label="targetLanguage"></select></label>
+      <button id="importFile" data-icon="importFile" data-label="importFile" title="" disabled><span data-i18n="importFile"></span></button>
+      <button id="exportFile" data-icon="exportFile" data-label="exportFile" title="" disabled><span data-i18n="exportFile"></span></button>
+      <button id="calibration" data-icon="chart" title="" data-label="statistics">
+        <span data-i18n="statistics"></span><b id="sourceCheckCount" hidden></b>
+      </button>
+      <button id="aiLogButton" data-icon="activity" data-label="jobLog" title="">
+        <span data-i18n="jobLog"></span><b id="aiLogStatus" hidden></b>
+      </button>
+      <button id="ai" class="primary" data-icon="spark" data-label="ai" title="" disabled><span data-i18n="ai"></span></button>
+    </div>
+  </header>
+  <div id="shell">
+    <aside id="side">
+      <div class="summary">
+        <div class="row between"><span data-i18n="translationProgress"></span><b id="percent">0%</b></div>
+        <div class="meter"><div id="progress"></div></div>
+        <div id="translatedCount" class="muted"></div>
+      </div>
+      <div class="group-title status-title" data-i18n="statusFilters"></div>
+      <nav id="filters" data-label="filterStatus"></nav>
+      <div class="group-title"><span data-i18n="namespaces"></span><span id="groupTotal"></span></div>
+      <nav id="groups" data-label="filterGroup"></nav>
+      <div class="side-bottom">
+        <label class="workflow">
+          <span data-i18n="separateReview"></span>
+          <input type="checkbox" id="reviewEnabled" role="switch" data-label="separateReview"
+            aria-describedby="workflowHint" disabled>
+          <span class="muted" id="workflowHint"></span>
+        </label>
+        <label class="ui-language">
+          <i data-icon="globe"></i>
+          <span data-i18n="interfaceLanguage"></span>
+          <select id="uiLanguage" data-label="interfaceLanguage">
+            <option value="zh-CN" lang="zh-CN">简体中文</option>
+            <option value="ja" lang="ja">日本語</option>
+            <option value="en" lang="en">English</option>
+          </select>
+        </label>
+      </div>
+    </aside>
+    <main>
+      <div id="messageBar" role="status" hidden></div>
+      <section class="table-panel">
+        <div class="table-tools">
+          <h1 id="sectionTitle" data-i18n="all"></h1><span class="count" id="total">0</span>
+          <button id="clearStatus" class="icon compact" data-icon="close" data-label="clearStatus" title="" hidden></button>
+          <div class="grow"></div>
+          <div class="search" role="search">
+            <label class="search-field">
+              <i data-icon="filter"></i>
+              <select id="searchField" data-label="searchField" title="">
+                <option value="all" data-i18n="fieldAll"></option>
+                <option value="key" data-i18n="fieldKey"></option>
+                <option value="source" data-i18n="source"></option>
+                <option value="translation" data-i18n="fieldTranslation"></option>
+                <option value="description" data-i18n="fieldDescription"></option>
+              </select>
+            </label>
+            <i data-icon="search"></i><input id="query" data-label="search" autocomplete="off">
+            <button id="clearQuery" class="icon compact" data-icon="close" data-label="clearQuery" title="" hidden></button>
+            <kbd id="searchShortcut">⌘ K</kbd>
+          </div>
+          <button id="newMessage" data-icon="plus" data-label="newMessage" title="" disabled><span data-i18n="newMessage"></span></button>
+          <button id="columns" class="icon" data-icon="columns" title="" data-label="columns" aria-pressed="false"></button>
+          <button id="refresh" class="icon" data-icon="refresh" title="" data-label="refresh"></button>
+        </div>
+        <div id="filterBar" hidden>
+          <div id="filterTags"></div>
+          <button id="resetFilters" class="quiet" data-i18n="resetFilters"></button>
+        </div>
+        <div id="sheet" role="grid" data-label="list">
+          <div id="head" class="table-row heading" role="row"></div>
+          <div id="viewport" tabindex="0">
+            <div id="rows"></div>
+            <div id="empty" class="empty" hidden>
+              <span id="noResults" data-i18n="empty"></span>
+              <div id="startProject" hidden>
+                <h2 data-i18n="emptyProject"></h2>
+                <p data-i18n="emptyProjectHelp"></p>
+                <button id="firstMessage" class="primary" data-icon="plus"><span data-i18n="firstMessage"></span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="table-foot">
+          <span id="range"></span>
+          <span id="selectedCount"></span>
+          <span class="muted" data-i18n="editHint"></span>
+          <span class="grow"></span>
+          <span id="diskState"><i class="dot"></i><span data-i18n="localFiles"></span></span>
+        </div>
+      </section>
+      <div id="reviewGrip" role="separator" aria-controls="review" aria-orientation="horizontal"
+           tabindex="0" data-label="resizeReview" title=""></div>
+      <section class="review" id="review" data-label="review">
+        <div id="nothing" class="empty" data-i18n="nothing"></div>
+        <div id="editor" hidden>
+          <div class="review-head">
+            <i data-icon="panel"></i>
+            <h2 class="truncate">
+              <button id="copyKey" class="quiet mono" data-label="copyKey" title="">
+                <span class="truncate" id="detailKey"></span><i data-icon="copy"></i>
+              </button>
+            </h2>
+            <button class="compact quiet" id="copy" title="" data-label="copyId">UUID</button>
+            <span id="detailState"></span>
+            <div class="grow"></div>
+            <button id="proposalHint" data-icon="inbox" data-label="candidate" title="" hidden><span data-i18n="candidate"></span></button>
+            <button id="context" class="quiet" data-icon="book"><span data-i18n="details"></span><span id="issueCount"></span></button>
+            <div class="row paging">
+              <span class="small" id="reviewPosition"></span>
+              <button id="prev" class="icon" data-icon="up" data-label="previous"></button>
+              <button id="next" class="icon" data-icon="down" data-label="next"></button>
+            </div>
+            <button class="icon" id="focusReview" data-label="focusReview" aria-pressed="false" title="">
+              <i data-icon="expand"></i><i data-icon="shrink"></i>
+            </button>
+          </div>
+          <div id="reviewPanels">
+            <div class="pane source">
+              <div class="source-body">
+                <div class="label"><span data-i18n="source"></span><span id="sourceLang" class="lang"></span><span class="grow"></span><span id="tier"></span>
+                  <button class="quiet" id="editSource" data-icon="edit" data-label="editDefinition" title=""><span data-i18n="editSource"></span></button>
+                </div>
+                <div id="sourceText" class="pattern" dir="auto"></div>
+                <div id="sourceDescription" class="muted"></div>
+                <div id="previousSource" hidden></div>
+              </div>
+              <div id="commentPanel" hidden>
+                <label for="comment" class="label"><i data-icon="comment"></i><span data-i18n="comment"></span><span class="lang" id="commentLang"></span></label>
+                <textarea id="comment" rows="2" dir="auto" data-label="comment"></textarea>
+              </div>
+            </div>
+            <div class="pane reference" id="reference" hidden>
+              <div class="label"><span data-i18n="current"></span><span id="referenceLang" class="lang"></span></div>
+              <div id="referenceFields"></div>
+              <div class="row small"><span class="grow"></span><span id="referenceLength"></span></div>
+            </div>
+            <div class="pane work">
+              <div class="label">
+                <span id="translationTitle"></span><span id="targetLang" class="lang"></span><span class="grow"></span>
+                <select id="insert" data-label="insert"></select>
+              </div>
+              <div id="workFields"></div>
+              <button id="patternError" class="error" hidden></button>
+              <div class="row small">
+                <button id="useSource" class="quiet" data-icon="inbox" hidden><span data-i18n="useSource"></span></button>
+                <button id="syncReview" data-icon="syncLeft" data-label="syncReview" title="" hidden><span data-i18n="syncReview"></span></button>
+                <span id="reviewedHint" data-i18n="reviewedHint" hidden></span>
+                <label id="autosaveOption" hidden>
+                  <input id="autosave" type="checkbox"><span data-i18n="autosave"></span>
+                </label>
+                <span class="grow"></span><span id="length"></span>
+              </div>
+            </div>
+            <div class="pane preview" id="previewPane">
+              <div id="runtimePreview">
+                <div class="label"><i data-icon="eye"></i><span data-i18n="preview"></span><span class="grow"></span><button class="icon compact" id="render" data-icon="play" data-label="refreshPreview"></button></div>
+                <div id="previewText" dir="auto"></div>
+                <div id="parameters" data-label="argumentsHint" role="group" title=""></div>
+              </div>
+              <section id="aiResults" aria-labelledby="suggestionTitle" hidden>
+                <div class="suggestion-header">
+                  <button id="suggestionToggle" class="quiet" aria-controls="suggestionBody suggestionActions" aria-expanded="false">
+                    <i data-icon="spark"></i><span id="suggestionTitle"></span><i data-icon="down"></i>
+                  </button>
+                  <span id="suggestionStatus" role="status"></span>
+                </div>
+                <div id="suggestionBody" role="group" aria-labelledby="suggestionTitle" tabindex="0" hidden>
+                  <div id="suggestionText" dir="auto" class="pattern"></div>
+                  <div id="aiFindings"></div>
+                </div>
+                <div id="suggestionActions" hidden>
+                  <button class="quiet" id="rejectSuggestion" data-i18n="declineSuggestion"></button>
+                  <button id="applySuggestion" data-icon="inbox"><span id="applyLabel"></span><span id="applyShort"></span></button>
+                </div>
+              </section>
+            </div>
+          </div>
+          <div class="review-foot">
+            <span class="small muted" id="editState" role="status"></span>
+            <button class="quiet" id="revert" data-icon="undo" hidden><span data-i18n="revert"></span></button>
+            <button class="quiet" id="remarks" data-icon="flag" data-label="notes" title=""><span data-i18n="notes"></span></button>
+            <div class="grow"></div>
+            <button id="ack" hidden data-i18n="ack"></button>
+            <div class="translation-actions">
+              <button id="clearTranslation" class="quiet danger" data-icon="trash" hidden><span data-i18n="clearTranslation"></span></button>
+              <button id="reopen" class="primary" data-icon="undo" hidden><span data-i18n="reopen"></span></button>
+              <button id="save" data-icon="save"><span data-i18n="save"></span></button>
+              <label id="reviewOption" hidden>
+                <input id="alsoReview" type="checkbox"><span data-i18n="alsoReview"></span>
+              </label>
+              <button id="complete" data-icon="check" class="primary" hidden><span id="completeLabel"></span></button>
+              <button id="approve" data-icon="check" class="primary"><span id="approveLabel"></span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog id="definitionDialog" aria-labelledby="definitionTitle">
+    <div class="dialog-head">
+      <i data-icon="edit"></i><h2 id="definitionTitle"></h2><span class="lang" id="definitionLanguage"></span>
+      <span class="grow"></span><button id="closeDefinition" class="icon" data-icon="close" data-label="closeDialog"></button>
+    </div>
+    <div class="definition-body">
+      <p id="generatedSource" data-i18n="generatedSource" hidden></p>
+      <fieldset id="definitionFields">
+        <label><span data-i18n="key"></span><input id="definitionKey" class="mono" placeholder="menu.play" spellcheck="false" autocomplete="off"></label>
+        <label><span class="row"><span data-i18n="source"></span><span class="muted">MF2</span></span>
+          <textarea id="definitionText" rows="3" dir="auto" spellcheck="false"></textarea>
+        </label>
+        <label><span data-i18n="fieldDescription"></span><textarea id="definitionDesc" rows="2" dir="auto"></textarea></label>
+        <div class="row between">
+          <h3 data-i18n="arguments"></h3>
+          <button id="addArgument" data-icon="plus"><span data-i18n="addArgument"></span></button>
+        </div>
+        <div id="argumentList"></div>
+      </fieldset>
+      <section id="definitionConflict" hidden></section>
+    </div>
+    <div class="definition-footer">
+      <button id="definitionError" class="error" role="alert" hidden></button>
+      <span id="definitionHint" class="muted" data-i18n="definitionHint"></span>
+      <span class="grow"></span>
+      <button id="cancelDefinition" data-i18n="cancel"></button>
+      <button id="saveDefinition" class="primary"></button>
+    </div>
+  </dialog>
+  <dialog id="modal" aria-labelledby="dialogTitle"><div class="dialog-head">
+    <h2 id="dialogTitle"></h2><span class="grow"></span>
+    <button id="dismiss" class="icon" data-icon="close" data-label="closeDialog"></button>
+  </div><div id="dialogBody"></div><div id="dialogActions"></div></dialog>
+  <dialog id="jobConfirmation" aria-labelledby="jobCount" aria-describedby="jobDetails jobHint">
+    <div class="job-summary">
+      <h2 id="jobCount"></h2>
+      <p id="jobDetails"></p>
+      <p id="jobKeys" class="mono box-text"></p>
+      <p id="jobHint"></p>
+    </div>
+    <form method="dialog">
+      <button id="cancelJobStart" value="cancel" autofocus></button>
+      <button id="confirmJob" class="primary" value="confirm" data-i18n="confirmJob"></button>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

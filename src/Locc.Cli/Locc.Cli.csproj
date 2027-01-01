@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Locc.Cli</RootNamespace>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>locc</AssemblyName>
+    <PackageId>Locc.Cli</PackageId>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>locc</ToolCommandName>
+    <PackageDescription>Offline game localization compiler, translation checks and local locc Studio.</PackageDescription>
+    <PackageTags>localization;gamedev;mf2;cli;studio</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Locc.Tooling/Locc.Tooling.csproj" />
+    <ProjectReference Include="../Locc.Studio/Locc.Studio.csproj" />
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../LICENSE.txt" Pack="true" PackagePath="/" />
+    <None Include="../../spec/UNICODE-LICENSE.txt" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../unity/com.locc.unity/**/*.cs;../../unity/com.locc.unity/**/*.meta;../../unity/com.locc.unity/**/*.json;../../unity/com.locc.unity/**/*.asmdef" LinkBase="adapters/unity" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../godot/addons/locc/**/*.cs;../../godot/addons/locc/**/*.uid;../../godot/addons/locc/**/*.cfg" LinkBase="adapters/godot" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../LICENSE.txt" LinkBase="adapters" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../spec/UNICODE-LICENSE.txt" LinkBase="adapters" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,29 @@
+{
+  "codex": {},
+  "claude-code": {},
+  "custom-cli": {
+    "executable": "/absolute/path/to/translator",
+    "args": ["--json", "--stdin"],
+    "timeoutSeconds": 180
+  },
+  "chatgpt": {
+    "apiKey": "",
+    "model": "gpt-5-mini"
+  },
+  "anthropic": {
+    "apiKey": "",
+    "model": "claude-haiku-5-5"
+  },
+  "google-ai": {
+    "apiKey": "",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "openrouter": {
+    "apiKey": "",
+    "model": "openai/gpt-5-mini"
+  },
+  "custom-api": {
+    "baseUrl": "http://localhost:11434/v1",
+    "model": "local-model"
+  }
+}

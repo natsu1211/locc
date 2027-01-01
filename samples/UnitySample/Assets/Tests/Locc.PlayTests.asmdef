@@ -1,0 +1,16 @@
+{
+    "name": "Locc.PlayTests",
+    "rootNamespace": "Locc.Uni.Tests",
+    "references": [
+        "Locc.Sample",
+        "Locc.Uni",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro"
+    ],
+    "precompiledReferences": [
+        "Locc.Runtime.dll"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

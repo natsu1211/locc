@@ -1,0 +1,52 @@
+sealed class Locc.CatalogException : System.FormatException, System.Runtime.Serialization.ISerializable
+    int Offset { get; }
+interface Locc.ICatalogSource
+    System.Threading.Tasks.Task<System.ReadOnlyMemory<byte>> LoadAsync(string locale, System.Threading.CancellationToken cancellationToken)
+interface Locc.ILocSink
+    void ArgumentText(System.ReadOnlySpan<char> value)
+    void CloseTag(in Locc.LocMarkup markup)
+    void OpenTag(in Locc.LocMarkup markup)
+    void StandaloneTag(in Locc.LocMarkup markup)
+    void Text(System.ReadOnlySpan<char> value)
+readonly struct Locc.LocArg
+    ctor(string name, Locc.LocText value)
+    ctor(string name, long value)
+    ctor(string name, string value)
+    string Name { get; }
+readonly struct Locc.LocArgs
+    ctor(Locc.LocArg first)
+    ctor(Locc.LocArg first, Locc.LocArg second)
+    ctor(Locc.LocArg first, Locc.LocArg second, Locc.LocArg third)
+    ctor(Locc.LocArg first, Locc.LocArg second, Locc.LocArg third, Locc.LocArg fourth)
+    ctor(params Locc.LocArg[] values)
+readonly struct Locc.LocDiagnostic
+    System.Exception? Cause { get; }
+    string Code { get; }
+    string Key { get; }
+readonly struct Locc.LocMarkup
+    string Name { get; }
+    string? Value { get; }
+readonly struct Locc.LocText
+    Locc.LocArgs Args { get; }
+    Locc.MessageId? Id { get; }
+    ctor(Locc.MessageId id, string? keyHint = null, Locc.LocArgs args = default)
+    ctor(string key, Locc.LocArgs args = default)
+    string? Key { get; }
+sealed class Locc.Localizer
+    System.Threading.Tasks.Task LoadAsync(string locale, System.Threading.CancellationToken cancellationToken = default)
+    bool Format<TSink>(in Locc.LocText text, ref TSink sink) where TSink : Locc.ILocSink
+    bool IsReady { get; }
+    bool TryFormat(in Locc.LocText reference, out string result)
+    ctor(Locc.ICatalogSource source)
+    event System.Action<Locc.LocDiagnostic>? Diagnostic
+    event System.Action? Changed
+    string Format(in Locc.LocText text)
+    string Format(string key, in Locc.LocArgs args = default)
+    string Locale { get; }
+readonly struct Locc.MessageId : System.IEquatable<Locc.MessageId>
+    System.Guid Value { get; }
+    bool Equals(Locc.MessageId other)
+    ctor(System.Guid value)
+    override bool Equals(object? obj)
+    override int GetHashCode()
+    override string ToString()

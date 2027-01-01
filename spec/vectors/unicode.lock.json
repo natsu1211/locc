@@ -1,0 +1,167 @@
+{
+  "version": "ICU 79.1 / CLDR 49",
+  "tag": "release-79.1",
+  "commit": "ddc6b66926bfac6036144ca9902992a0d6d50af9",
+  "repository": "https://github.com/unicode-org/icu.git",
+  "root": "icu4c/source/test/testdata/cldr/messageFormat/tests",
+  "license": "Unicode-3.0",
+  "files": {
+    "bidi.json": {
+      "count": 27,
+      "sha256": "40f74112409196ae31085198edb577f3d75ff81041f5b54922aa92ceb888e1c7",
+      "cases": {
+        "format": [0, 5, 6, 7, 8],
+        "isolation": [1, 2, 3, 14, 15, 21, 23, 24, 25],
+        "markup": [17, 18],
+        "syntax": [11, 22, 26],
+        "unsupported": [4, 9, 10, 12, 13, 16, 19, 20]
+      },
+      "rawSha256": "fa3ebcd416dbdadab63731ee7a18a25b531773e4cc159dbe22da4ca1cba64afb"
+    },
+    "data-model-errors.json": {
+      "count": 23,
+      "sha256": "127180985fd195b2974e5b0b19cc53f52c0dae151204512d28b02f3115ccf5bd",
+      "cases": {
+        "format": [22],
+        "match": [0, 1, 2, 3, 4, 5, 6, 7, 20, 21],
+        "option": [18, 19],
+        "variable": [8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+      },
+      "rawSha256": "6b8d8527b5248af76bca3f61d7c58c3339c91b05555f2fc11727efc81b94e615"
+    },
+    "fallback.json": {
+      "count": 8,
+      "sha256": "b6120b9819585ce68de01aeaf551c6c46fd59bae1ed479fe71afc050a1c8a13e",
+      "cases": {
+        "unbound": [2],
+        "unsupported": [0, 1, 3, 4, 5, 6, 7]
+      },
+      "rawSha256": "9654322cdaed27660b53d91e7142795aa62ce2da87a99e7ce6a471549139c010"
+    },
+    "functions/currency.json": {
+      "count": 12,
+      "sha256": "d2e701ff9b331537ea79641bec8abd47e745abb80247acb416e6d006fa91fd79",
+      "cases": {
+        "unsupported": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+      },
+      "rawSha256": "12c38d70bfea75c016427ad9623122dd19efdd1cb848b72fcf54dd72292abdea"
+    },
+    "functions/date.json": {
+      "count": 7,
+      "sha256": "54ffd583002c194cb1482b28ac9a6fbfc7a9f77a28fc094484d93e103df092a9",
+      "cases": {
+        "unsupported": [0, 1, 2, 3, 4, 5, 6]
+      },
+      "rawSha256": "8b8c76dd1e44b625e97185a04b73f6b416b98931bc1d532325b50f1ff9bfe219"
+    },
+    "functions/datetime.json": {
+      "count": 7,
+      "sha256": "62bd5230377abbe25294c7b9e67af093445cfedd26f921f05ce96267997cbd75",
+      "cases": {
+        "unsupported": [0, 1, 2, 3, 4, 5, 6]
+      },
+      "rawSha256": "f7f15c40eba40e972a2d84bf9f7e54a12f4d5b7a65ae9b316e8fe7cc2aae20cd"
+    },
+    "functions/integer.json": {
+      "count": 13,
+      "sha256": "53dd655c8e59aaf61fa4db92d92e5a9fa8fdfeffae0e7bfb5097e31bd2faa78f",
+      "cases": {
+        "decimal-input": [4, 5],
+        "decimal-literal": [0, 1, 2, 3, 6],
+        "format": [7, 10],
+        "unsupported": [8, 9, 11, 12]
+      },
+      "rawSha256": "bc6f05c8df8252e656cff58f70bdc976fd813f306ab063aac87c474c6f8b58c1"
+    },
+    "functions/number.json": {
+      "count": 41,
+      "sha256": "e1f3203c50b0e365ec8c7153156428fe75ab6f3aca5d00e4736253b42d70c734",
+      "cases": {
+        "unsupported": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
+      },
+      "rawSha256": "13fe17281e72a65d0cee73f923077db3d9d2c513cf7b0f2258f657d09b57cc9e"
+    },
+    "functions/offset.json": {
+      "count": 16,
+      "sha256": "15752836e1e2f60af00b9256f7afd407fb8afdca62d84730a8fe384da887249a",
+      "cases": {
+        "unsupported": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+      },
+      "rawSha256": "e9e3057e12d11028d41c387858e6262c3a1a698018b9f69401d9d37e296e81d5"
+    },
+    "functions/percent.json": {
+      "count": 13,
+      "sha256": "ec54a08a230e4ca4bf47a7604b1521be2d590cfc50ea8ea7b95db65c9ca646ae",
+      "cases": {
+        "unsupported": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      },
+      "rawSha256": "6167bccb70e03c209cc86ea0244197c8138a18271696868ca996c04382756654"
+    },
+    "functions/string.json": {
+      "count": 9,
+      "sha256": "ca8d3f7bf44d5af5e12a43ec899ac04d316933e462ca0918c69cb82dfb8c7ef9",
+      "cases": {
+        "format": [0, 1, 2, 7, 8],
+        "match": [4, 5, 6],
+        "unbound": [3]
+      },
+      "rawSha256": "a5d9bedd56a0a5b5de1a90487a21c82f0b8dfe11f18455f9e745b24b0fed800f"
+    },
+    "functions/time.json": {
+      "count": 6,
+      "sha256": "dd6cb54cdef1a4fad90b92401832dda724e3b532fbbb5a522ec9928e56cc1648",
+      "cases": {
+        "unsupported": [0, 1, 2, 3, 4, 5]
+      },
+      "rawSha256": "8215b8f822de2750256baf125229c3b80d1f2206e2a5cb8551b6996181e96a50"
+    },
+    "pattern-selection.json": {
+      "count": 22,
+      "sha256": "14349f37c60f5acea615bed7b07c22e7d8ce001368e4caa3f71d1b8339fcd9c0",
+      "cases": {
+        "unsupported": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+      },
+      "rawSha256": "510a7e054f7d86eee645877bbfe8739bcd7ccabfa4290c8fbd93d64e3a89dadc"
+    },
+    "supplement/time.json": {
+      "count": 6,
+      "source": "https://android.googlesource.com/platform/external/cldr",
+      "blob": "416d18a3efef161f092f1b3ffb037082bc2d6dc6",
+      "sha256": "448cac2c8217c4a709db6d5c149c49f10e1f77ad6ebffce457d3b10a7252710a",
+      "cases": {
+        "unsupported": [0, 1, 2, 3, 4, 5]
+      },
+      "rawSha256": "b1453c7fb2d43e6e0385b9bb486d236a4d6637189eb256bc48c4bbd703dc3c40"
+    },
+    "syntax-errors.json": {
+      "count": 133,
+      "sha256": "205c0c028bee6e46780985abd14295bf4ce5d7eb74de02602ec43cb949e7ad10",
+      "cases": {
+        "syntax": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132]
+      },
+      "rawSha256": "26a090b1eb1fdda98d578362c7a49184350a5f80fd919ad54a1735e00786909b"
+    },
+    "syntax.json": {
+      "count": 114,
+      "sha256": "b6b7a50366a499044907c4d0ae6ca76a163f6f5720067e9741ad57df031e02f6",
+      "cases": {
+        "decimal-input": [89, 90],
+        "format": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 19, 25, 29, 30, 31, 32, 33, 39, 41, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 91, 92, 93, 94, 95, 96, 97, 98, 99, 106, 107, 108, 109, 110, 111, 112, 113],
+        "markup": [20, 48, 49, 51, 52, 53, 54, 55, 56, 100, 101, 102, 103],
+        "unbound": [10, 14, 21, 22, 23, 24, 26, 28, 42, 44],
+        "unsupported": [12, 13, 15, 16, 17, 18, 27, 34, 35, 36, 37, 38, 40, 43, 45, 46, 47, 50, 57, 58, 59, 60, 61, 62, 63, 64, 65, 104, 105]
+      },
+      "rawSha256": "4311db5ee6cfc307fa0505a7484ce7cf9e326dd770cc1c85772a35b3fdbdb810"
+    },
+    "u-options.json": {
+      "count": 10,
+      "sha256": "8bb1baa922a58548d48a594314768d207553f8419b76f84929d59eb4d287068a",
+      "cases": {
+        "isolation": [9],
+        "markup": [0, 1],
+        "unsupported": [2, 3, 4, 5, 6, 7, 8]
+      },
+      "rawSha256": "6931deea81ec7c2a282e48428fee3250b3b27ee74690573e3c2ed23747d1f64a"
+    }
+  }
+}

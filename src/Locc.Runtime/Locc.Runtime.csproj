@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Locc</RootNamespace>
+    <AssemblyName>Locc.Runtime</AssemblyName>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <LangVersion>9.0</LangVersion>
+    <PackageId>Locc.Runtime</PackageId>
+    <PackageDescription>Engine-independent runtime for compiled locc game localization catalogs.</PackageDescription>
+    <PackageTags>localization;gamedev;mf2;unity;godot</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../LICENSE.txt" Pack="true" PackagePath="/" />
+    <None Include="../../spec/UNICODE-LICENSE.txt" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

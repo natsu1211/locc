@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "locale": "en",
+  "namespace": "test",
+  "entries": {
+    "6ebf840d-2da2-4cac-9270-3697d85acbc5": {
+      "key": "test.multi_select",
+      "current": {
+        "source": ".input {$gender :string}\n.input {$count :integer}\n.match $gender $count\n* * {{入手した}}\nfemale * {{彼女が入手した}}\n* 1 {{1個入手した}}\nfemale 1 {{彼女が1個入手した}}",
+        "rev": "e40651a05d9e9816",
+        "text": ".input {$gender :string}\n.input {$count :integer}\n.match $gender $count\n* * {{They obtained items.}}\n* one {{They obtained an item.}}\n* 1 {{They obtained exactly one.}}\nfemale * {{She obtained items.}}\nfemale one {{She obtained an item.}}\nfemale 1 {{She obtained exactly one.}}",
+        "state": "draft",
+        "origin": "human:sample",
+        "ctx": "ea10c66b4e50e92f"
+      }
+    },
+    "cc158f7c-4ba6-4d2d-be46-c3f03351bc2b": {
+      "key": "test.literal",
+      "current": {
+        "source": ".local $n = {|1200| :integer select=exact}\n.local $alias = {$n}\n.match $alias\n1200 {{{$alias}枚}}\n* {{その他}}",
+        "rev": "83c37bc004573ea4",
+        "text": ".local $n = {|1200| :integer select=exact}\n.local $alias = {$n}\n.match $alias\n1200 {{{$alias} coins}}\n* {{Other}}",
+        "state": "draft",
+        "origin": "human:sample",
+        "ctx": "67398958f2b5bbf8"
+      }
+    }
+  }
+}

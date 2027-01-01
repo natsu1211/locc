@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Locc.Tests</RootNamespace>
+    <AssemblyName>Locc.Tests</AssemblyName>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsTestProject>true</IsTestProject>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/Locc.Cli/Setup/Adapter.cs;../../src/Locc.Cli/Setup/SetupException.cs" LinkBase="Cli" />
+    <Compile Include="../../unity/com.locc.unity/Editor/LocToolchain.cs;../../unity/com.locc.unity/Editor/LocSourceCodec.cs;../../unity/com.locc.unity/Editor/LocSourceDraft.cs;../../unity/com.locc.unity/Editor/LocSourceArgument.cs;../../unity/com.locc.unity/Editor/LocUi.Generated.cs" LinkBase="Editor" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
+    <PackageReference Include="NUnit" Version="4.6.1" />
+    <PackageReference Include="NUnit3TestAdapter" Version="6.3.0" />
+    <ProjectReference Include="../../src/Locc.Cli/Locc.Cli.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../Locc.Benchmarks/Locc.Benchmarks.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../src/Locc.Tooling/Locc.Tooling.csproj" />
+  </ItemGroup>
+</Project>

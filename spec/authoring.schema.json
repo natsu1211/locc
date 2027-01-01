@@ -1,0 +1,536 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "locc authoring files v1",
+  "description": "Authoring shape. Type, identity, MF2 and release checks run in locc.",
+  "oneOf": [
+    {"$ref": "#/$defs/project"},
+    {"$ref": "#/$defs/messages"},
+    {"$ref": "#/$defs/translations"},
+    {"$ref": "#/$defs/characters"},
+    {"$ref": "#/$defs/glossary"},
+    {"$ref": "#/$defs/extraction"}
+  ],
+  "$defs": {
+    "token": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$"},
+    "namespace": {
+      "type": "string",
+      "maxLength": 65536,
+      "pattern": "^[A-Za-z0-9_-]{1,64}(\\.[A-Za-z0-9_-]{1,64})*$"
+    },
+    "locale": {"enum": ["ja", "en", "de", "zh-Hans", "zh-Hant", "ko"]},
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+      "not": {"const": "00000000-0000-0000-0000-000000000000"}
+    },
+    "digest": {"type": "string", "pattern": "^[a-f0-9]{16}$"},
+    "profile": {
+      "type": "object",
+      "properties": {
+        "minState": {"enum": ["tier", "approved", "checked", "draft"]},
+        "allowCandidate": {"type": "boolean"},
+        "useStale": {"type": "boolean"},
+        "onMissing": {"enum": ["error", "fallback"]}
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "tier": {
+      "type": "object",
+      "properties": {
+        "release": {"enum": ["approved", "checked"]},
+        "contextChange": {"enum": ["human", "review", "ai"]}
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "project": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {"const": 1},
+        "sourceLocale": {"$ref": "#/$defs/locale"},
+        "locales": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/locale"},
+          "uniqueItems": true,
+          "maxItems": 256,
+          "minItems": 1
+        },
+        "requiredLocales": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/locale"},
+          "uniqueItems": true,
+          "maxItems": 256
+        },
+        "messageFormat": {
+          "type": "object",
+          "properties": {"syntax": {"const": "mf2"}, "profile": {"const": "game-v1"}, "cldr": {"const": "49"}},
+          "required": ["syntax", "profile", "cldr"],
+          "additionalProperties": false
+        },
+        "fallbacks": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/locale"},
+          "additionalProperties": {
+            "type": "array",
+            "items": {"$ref": "#/$defs/locale"},
+            "uniqueItems": true,
+            "maxItems": 256
+          }
+        },
+        "tiers": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/token"},
+          "additionalProperties": {"$ref": "#/$defs/tier"},
+          "patternProperties": {
+            "^(commerce|paid|story|critical|compliance)$": {
+              "allOf": [{"$ref": "#/$defs/tier"}, {"properties": {"release": {"const": "approved"}}}]
+            }
+          }
+        },
+        "profiles": {
+          "type": "object",
+          "properties": {
+            "dev": {"$ref": "#/$defs/profile"},
+            "release": {
+              "allOf": [
+                {"$ref": "#/$defs/profile"},
+                {
+                  "properties": {
+                    "allowCandidate": {"const": false},
+                    "useStale": {"const": false},
+                    "minState": {"enum": ["tier", "approved"]}
+                  }
+                }
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "markup": {
+          "type": "object",
+          "properties": {
+            "game:em": {
+              "type": "object",
+              "properties": {"kind": {"const": "span"}, "sync": {"enum": ["required", "semantic", "free"]}},
+              "required": ["kind", "sync"],
+              "additionalProperties": false
+            },
+            "game:br": {
+              "type": "object",
+              "properties": {
+                "kind": {"const": "standalone"},
+                "sync": {"enum": ["required", "semantic", "free"]}
+              },
+              "required": ["kind", "sync"],
+              "additionalProperties": false
+            },
+            "game:icon": {
+              "type": "object",
+              "properties": {
+                "kind": {"const": "standalone"},
+                "sync": {"enum": ["required", "semantic", "free"]},
+                "values": {
+                  "type": "array",
+                  "items": {"$ref": "#/$defs/token"},
+                  "uniqueItems": true,
+                  "maxItems": 256,
+                  "minItems": 1
+                }
+              },
+              "required": ["kind", "sync"],
+              "additionalProperties": false
+            },
+            "game:color": {
+              "type": "object",
+              "properties": {
+                "kind": {"const": "span"},
+                "sync": {"enum": ["required", "semantic", "free"]},
+                "values": {
+                  "type": "array",
+                  "items": {"enum": ["rare", "warn"]},
+                  "uniqueItems": true,
+                  "maxItems": 256,
+                  "minItems": 1
+                }
+              },
+              "required": ["kind", "sync", "values"],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "workflow": {
+          "type": "object",
+          "properties": {
+            "reviewEnabled": {"type": "boolean", "default": false}
+          },
+          "additionalProperties": false
+        },
+        "ai": {
+          "type": "object",
+          "properties": {
+            "sendScreenshots": {"const": false},
+            "roles": {
+              "type": "object",
+              "propertyNames": {"$ref": "#/$defs/token"},
+              "additionalProperties": {"type": "string", "pattern": "\\S"}
+            },
+            "confidentialNamespaces": {
+              "type": "array",
+              "items": {"$ref": "#/$defs/namespace"},
+              "uniqueItems": true,
+              "maxItems": 256
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": ["schemaVersion", "sourceLocale", "locales", "messageFormat"],
+      "additionalProperties": false
+    },
+    "argument": {
+      "type": "object",
+      "properties": {
+        "type": {"enum": ["int", "string", "enum", "message"]},
+        "usage": {"enum": ["required", "optional", "selector"]},
+        "values": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "\\S"},
+          "uniqueItems": true,
+          "maxItems": 256,
+          "minItems": 1
+        },
+        "desc": {"type": "string"},
+        "examples": {"type": "array", "items": {"type": ["string", "integer"]}}
+      },
+      "required": ["type"],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties": {"type": {"const": "enum"}}},
+          "then": {"required": ["values"]},
+          "else": {"not": {"required": ["values"]}}
+        },
+        {
+          "if": {"properties": {"type": {"const": "int"}}},
+          "then": {
+            "properties": {
+              "examples": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": -9223372036854775808,
+                  "maximum": 9223372036854775807
+                }
+              }
+            }
+          },
+          "else": {"properties": {"examples": {"type": "array", "items": {"type": "string"}}}}
+        }
+      ]
+    },
+    "message": {
+      "type": "object",
+      "properties": {
+        "id": {"$ref": "#/$defs/uuid"},
+        "text": {"type": "string", "maxLength": 65536},
+        "sourceLocale": {"$ref": "#/$defs/locale"},
+        "tier": {"$ref": "#/$defs/token"},
+        "semanticVersion": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+        "args": {
+          "type": "object",
+          "propertyNames": {"type": "string", "minLength": 1},
+          "additionalProperties": {"$ref": "#/$defs/argument"},
+          "maxProperties": 64
+        },
+        "desc": {"type": "string"},
+        "speaker": {"type": "string"},
+        "listener": {"type": "string"},
+        "screen": {"type": "string"},
+        "limits": {
+          "type": "object",
+          "properties": {
+            "maxChars": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+            "maxLines": {"type": "integer", "minimum": 1, "maximum": 2147483647}
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "screenshots": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "\\S"},
+          "uniqueItems": true,
+          "maxItems": 256
+        },
+        "characters": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/token"},
+          "uniqueItems": true,
+          "maxItems": 256
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {"id": {"$ref": "#/$defs/uuid"}, "key": {"type": "string", "pattern": "\\S"}},
+            "required": ["id", "key"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["id", "text"],
+      "additionalProperties": false
+    },
+    "messages": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {"const": 1},
+        "namespace": {"$ref": "#/$defs/namespace"},
+        "sourceLocale": {"$ref": "#/$defs/locale"},
+        "defaults": {
+          "type": "object",
+          "properties": {"tier": {"$ref": "#/$defs/token"}},
+          "required": ["tier"],
+          "additionalProperties": false
+        },
+        "generated": {"type": "boolean"},
+        "sequence": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/uuid"},
+          "uniqueItems": true,
+          "maxItems": 100000
+        },
+        "messages": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/token"},
+          "additionalProperties": {"$ref": "#/$defs/message"}
+        }
+      },
+      "required": ["schemaVersion", "namespace", "messages"],
+      "additionalProperties": false,
+      "if": {"not": {"required": ["sequence"]}},
+      "then": {"properties": {"messages": {"minProperties": 1}}}
+    },
+    "extraction": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {"const": 1},
+        "namespace": {"$ref": "#/$defs/namespace"},
+        "sourceLocale": {"$ref": "#/$defs/locale"},
+        "defaults": {
+          "type": "object",
+          "properties": {"tier": {"$ref": "#/$defs/token"}},
+          "required": ["tier"],
+          "additionalProperties": false
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {"$ref": "#/$defs/token"},
+              "businessKey": {"type": "string", "pattern": "\\S"},
+              "text": {"type": "string", "maxLength": 65536},
+              "sourceLocale": {"$ref": "#/$defs/locale"},
+              "tier": {"$ref": "#/$defs/token"},
+              "semanticVersion": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+              "args": {
+                "type": "object",
+                "propertyNames": {"type": "string", "minLength": 1},
+                "additionalProperties": {"$ref": "#/$defs/argument"},
+                "maxProperties": 64
+              },
+              "desc": {"type": "string"},
+              "speaker": {"type": "string"},
+              "listener": {"type": "string"},
+              "screen": {"type": "string"},
+              "limits": {
+                "type": "object",
+                "properties": {
+                  "maxChars": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+                  "maxLines": {"type": "integer", "minimum": 1, "maximum": 2147483647}
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "screenshots": {
+                "type": "array",
+                "items": {"type": "string", "pattern": "\\S"},
+                "uniqueItems": true,
+                "maxItems": 256
+              },
+              "characters": {
+                "type": "array",
+                "items": {"$ref": "#/$defs/token"},
+                "uniqueItems": true,
+                "maxItems": 256
+              },
+              "references": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {"id": {"$ref": "#/$defs/uuid"}, "key": {"type": "string", "pattern": "\\S"}},
+                  "required": ["id", "key"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": ["businessKey", "name", "text"],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": ["schemaVersion", "namespace", "rows"],
+      "additionalProperties": false
+    },
+    "slot": {
+      "type": "object",
+      "properties": {
+        "source": {"type": "string"},
+        "rev": {"$ref": "#/$defs/digest"},
+        "ctx": {"$ref": "#/$defs/digest"},
+        "text": {"type": "string", "maxLength": 65536},
+        "state": {"enum": ["draft", "checked", "approved"]},
+        "origin": {"type": "string", "pattern": "\\S"},
+        "by": {"type": "string", "pattern": "\\S"},
+        "seal": {"$ref": "#/$defs/digest"},
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {"type": "string", "pattern": "\\S"},
+              "message": {"type": "string"},
+              "suggestion": {"type": "string"},
+              "severity": {"enum": ["error", "warning", "info"]},
+              "resolved": {"type": "boolean"},
+              "resolvedBy": {"type": "string"},
+              "by": {"type": "string"}
+            },
+            "required": ["code", "message", "severity"],
+            "additionalProperties": false
+          }
+        },
+        "waive": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "enum": [
+                  "W-ARG-USAGE",
+                  "W-SPACE",
+                  "W-LENGTH",
+                  "W-TERM",
+                  "W-UNTRANSLATED",
+                  "W-PUNCT",
+                  "W-NUMBER"
+                ]
+              },
+              "reason": {"type": "string", "pattern": "\\S"},
+              "content": {"$ref": "#/$defs/digest"}
+            },
+            "required": ["code", "reason", "content"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["source", "rev", "ctx", "text", "state", "origin"],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties": {"state": {"enum": ["checked", "approved"]}}},
+          "then": {"required": ["by", "seal"]}
+        },
+        {"if": {"properties": {"origin": {"pattern": "^ai:"}}}, "then": {"required": ["seal"]}}
+      ]
+    },
+    "translations": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {"const": 1},
+        "locale": {"$ref": "#/$defs/locale"},
+        "namespace": {"$ref": "#/$defs/namespace"},
+        "entries": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/uuid"},
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "key": {"type": "string", "pattern": "\\S"},
+              "current": {"$ref": "#/$defs/slot"},
+              "candidate": {"$ref": "#/$defs/slot"}
+            },
+            "required": ["key"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["schemaVersion", "locale", "namespace", "entries"],
+      "additionalProperties": false
+    },
+    "characters": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {"const": 1},
+        "characters": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/token"},
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "name": {"type": "string"},
+              "desc": {"type": "string"},
+              "voice": {"type": "string"}
+            },
+            "required": ["name"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["schemaVersion", "characters"],
+      "additionalProperties": false
+    },
+    "term": {
+      "type": "object",
+      "properties": {
+        "source": {"type": "string", "pattern": "\\S"},
+        "target": {"type": "string", "pattern": "\\S"},
+        "locale": {"$ref": "#/$defs/locale"},
+        "policy": {"enum": ["do-not-translate", "required", "preferred", "forbidden"]},
+        "strict": {"type": "boolean"},
+        "scope": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "\\S"},
+          "uniqueItems": true,
+          "maxItems": 256
+        },
+        "forms": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "\\S"},
+          "uniqueItems": true,
+          "maxItems": 256
+        }
+      },
+      "required": ["source", "locale", "policy"],
+      "additionalProperties": false,
+      "if": {"properties": {"policy": {"const": "do-not-translate"}}},
+      "then": {"properties": {"forms": {"maxItems": 0}}},
+      "else": {"required": ["target"], "properties": {"strict": {"const": false}}}
+    },
+    "glossary": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {"const": 1},
+        "terms": {"type": "array", "items": {"$ref": "#/$defs/term"}}
+      },
+      "required": ["schemaVersion", "terms"],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://Main.cs" id="1_main"]
+[ext_resource type="Script" path="res://addons/locc/Runtime/LocalizedLabel.cs" id="2_loc"]
+
+[sub_resource type="FontVariation" id="Original"]
+resource_name = "Original"
+
+[sub_resource type="SystemFont" id="Fallback"]
+resource_name = "Fallback"
+font_names = PackedStringArray("Hiragino Sans", "Hiragino Sans GB")
+allow_system_fallback = false
+
+[sub_resource type="FontVariation" id="English"]
+resource_name = "English"
+fallbacks = Array[Font]([SubResource("Fallback")])
+
+[node name="Main" type="VBoxContainer"]
+offset_right = 800.0
+offset_bottom = 320.0
+script = ExtResource("1_main")
+
+[node name="Plain" type="Label" parent="."]
+layout_mode = 2
+theme_override_fonts/font = SubResource("Original")
+
+[node name="Binder" type="Node" parent="Plain"]
+script = ExtResource("2_loc")
+Fonts = Dictionary[String, Font]({"en": SubResource("English")})
+MessageUuid = "0B149D61-9BD6-47AC-AEF1-D00200678041"
+KeyHint = "menu.play"
+
+[node name="Rich" type="RichTextLabel" parent="."]
+custom_minimum_size = Vector2(700, 120)
+layout_mode = 2
+bbcode_enabled = true
+
+[node name="Binder" type="Node" parent="Rich"]
+script = ExtResource("2_loc")
+Fonts = Dictionary[String, Font]({"en": SubResource("English")})
+MessageUuid = "305c9a1f-e1a3-4cf0-82b9-160bfb56a299"
+KeyHint = "shop.purchase_success"
+DefaultFont = SubResource("Fallback")

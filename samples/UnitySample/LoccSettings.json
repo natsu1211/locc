@@ -1,0 +1,7 @@
+{
+  "Cli": "../../src/Locc.Cli/bin/Release/net10.0/locc.dll",
+  "Project": "../LocalizationData",
+  "Bootstrap": "../../generated",
+  "Accessors": "Assets/Scripts/Generated/L.g.cs",
+  "DevPlayer": true
+}

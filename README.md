@@ -1,6 +1,6 @@
 # locc
 
-English | [简体中文](README.zh-CN.md)
+English | [简体中文](https://github.com/natsu1211/locc/blob/main/README.zh-CN.md)
 
 locc is an offline localization toolchain for Unity and Godot .NET games. Source text and translations are JSON files in Git. The `locc` tool checks them, compiles catalogs and generates typed C# accessors.
 
@@ -230,7 +230,7 @@ locc build --project Demo --profile release --out generated
 
 ## Contributing and feedback
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before you send a change. Report security problems privately as described in [SECURITY.md](SECURITY.md).
+Read [CONTRIBUTING.md](https://github.com/natsu1211/locc/blob/main/CONTRIBUTING.md) before you send a change. Report security problems privately as described in [SECURITY.md](https://github.com/natsu1211/locc/blob/main/SECURITY.md).
 
 ## License
 

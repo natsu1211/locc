@@ -89,6 +89,10 @@ namespace Locc.Tests
         {
             var info = Invocation(arguments);
             info.RedirectStandardInput = input != null;
+            if (input != null)
+            {
+                info.StandardInputEncoding = new System.Text.UTF8Encoding(false);
+            }
             using var process = Process.Start(info)!;
             var stdout = process.StandardOutput.ReadToEndAsync();
             var stderr = process.StandardError.ReadToEndAsync();

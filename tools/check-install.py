@@ -10,6 +10,7 @@ import runpy
 import shutil
 import signal
 import subprocess
+import sys
 import tempfile
 import time
 import xml.etree.ElementTree as ET
@@ -54,12 +55,12 @@ class Game:
 
     def dotnet(self, *args):
         result = subprocess.run(["dotnet", *args], cwd=self.path, env=self.env, stdin=subprocess.DEVNULL,
-                                capture_output=True, text=True, timeout=240)
+                                capture_output=True, encoding="utf-8", errors="replace", timeout=240)
         assert result.returncode == 0, (args, result.stdout, result.stderr)
 
     def locc(self, *args, expected=0, command=("dotnet", "locc")):
         result = subprocess.run([*command, *args], cwd=self.path, env=self.env, stdin=subprocess.DEVNULL,
-                                capture_output=True, text=True, timeout=240)
+                                capture_output=True, encoding="utf-8", errors="replace", timeout=240)
         assert result.returncode == expected, (args, result.returncode, result.stdout, result.stderr)
         report = json.loads(result.stdout)
         assert report["success"] == (expected == 0), report
@@ -89,7 +90,7 @@ class Game:
 
     def adapter_version(self):
         name = "package.json" if self.engine == "unity" else "plugin.cfg"
-        text = (self.path / FOLDER[self.engine] / name).read_text()
+        text = (self.path / FOLDER[self.engine] / name).read_text(encoding="utf-8")
         return re.search(r'"?version"?\s*[:=]\s*"([^"]+)"', text)[1]
 
     def clone(self, name):
@@ -98,7 +99,7 @@ class Game:
         other.__dict__.update(self.__dict__, path=self.root / name)
         other.env = dict(self.env, DOTNET_CLI_HOME=str(self.root / "second home"), NUGET_PACKAGES=str(self.root / "second cache"))
         for args in (("init", "-q"), ("add", "."),
-                     ("-c", "core.autocrlf=true", "checkout-index", "-a", f"--prefix={other.path}{os.sep}")):
+                     ("-c", "core.autocrlf=true", "checkout-index", "-a", f"--prefix={other.path.as_posix()}/")):
             subprocess.run(["git", "-c", "core.safecrlf=false", *args], cwd=self.path, check=True, capture_output=True)
         return other
 
@@ -186,10 +187,10 @@ def pack_next(root, version):
             ("unity/com.locc.unity/package.json", f'"version": "{version}"', f'"version": "{following}"'),
             ("godot/addons/locc/plugin.cfg", f'version="{version}"', f'version="{following}"')):
         file = source / name
-        text = file.read_text()
-        assert text.count(before) == 1, name
-        file.write_text(text.replace(before, after))
-    subprocess.run(["python3", source / "tools/editor-shared.py"], check=True)
+        data = file.read_bytes()
+        assert data.count(before.encode()) == 1, name
+        file.write_bytes(data.replace(before.encode(), after.encode()))
+    subprocess.run([sys.executable, source / "tools/editor-shared.py"], check=True)
     output = root / "next"
     subprocess.run(["dotnet", "pack", source / "src/Locc.Cli/Locc.Cli.csproj", "-c", "Release", "-o", output, "-v:q", "--nologo",
                     "-nodeReuse:false", "-p:UseSharedCompilation=false"], check=True, timeout=240, stdout=subprocess.DEVNULL)
@@ -217,7 +218,7 @@ def exercise(engine, root, feed, version, following):
     empty.unchanged()
     game.locc("message", "add", "menu.play", "--text", "開始")
     game.setup()
-    assert "Play" in script.read_text()
+    assert "Play" in script.read_text(encoding="utf-8")
     clone = game.clone("Clone")
     assert not (clone.path / SCRIPT[engine]).exists()
     adapter = clone.path / FOLDER[engine] / ("package.json" if engine == "unity" else "plugin.cfg")
